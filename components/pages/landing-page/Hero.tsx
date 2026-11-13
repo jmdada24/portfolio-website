@@ -1,37 +1,78 @@
+
 'use client';
 
 import Image from 'next/image';
-import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, ChevronDown, Code2, Cpu, Layers } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import SectionGrid from '@/components/ui/SectionGrid';
+import { Orbitron } from 'next/font/google';
+import {
+  ArrowRight,
+  ChevronDown,
+  Code2,
+  Layers3,
+  ShieldCheck,
+} from 'lucide-react';
 
-const roles = [
-  'Full-Stack Developer',
-  'UI/UX Designer',
-  'AI Engineer',
+const orbitron = Orbitron({
+  subsets: ['latin'],
+  weight: '500',
+  display: 'swap',
+  fallback: ['Arial Narrow', 'sans-serif'],
+});
+
+const PORTRAIT_SRC = '/assets/images/jm-image.png';
+
+const PORTRAIT_OFFSET_X = 0;
+const PORTRAIT_OFFSET_Y = 0;
+const PORTRAIT_SCALE = 1.3;
+
+const expertise = [
+  { icon: Layers3, label: 'UI/UX' },
+  { icon: ShieldCheck, label: 'Software QA' },
+  { icon: Code2, label: 'Full-Stack' },
 ];
 
-function GlowOrb({ className }: { className: string }) {
+const specs = [
+  { label: 'Role', value: 'Full-Stack Developer' },
+  { label: 'Nerve', value: 'React • Next.js • Laravel' },
+  { label: 'Focus', value: 'UI/UX • QA • AI Solutions' },
+  { label: 'Base', value: 'Davao City, Philippines' },
+];
+
+function Portrait({
+  className = '',
+}: {
+  className?: string;
+}) {
   return (
-    <div
-      className={`pointer-events-none absolute z-[2] rounded-full bg-primary/20 blur-3xl ${className}`}
-    />
+    <div className={`relative ${className}`}>
+      <Image
+        src={PORTRAIT_SRC}
+        alt="Portrait of John Mhel Dalumpines"
+        fill
+        priority
+        sizes="(min-width: 1024px) 70vw, 100vw"
+        className="object-contain object-bottom"
+        style={{
+          transform: `translate(${PORTRAIT_OFFSET_X}px, ${PORTRAIT_OFFSET_Y}px) scale(${PORTRAIT_SCALE})`,
+          transformOrigin: 'center bottom',
+        }}
+      />
+    </div>
   );
 }
 
 export default function Hero() {
-  const [roleIndex, setRoleIndex] = useState(0);
-  const [displayedText, setDisplayedText] = useState('');
-  const [isDeleting, setIsDeleting] = useState(false);
-
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
+
     if (!element) return;
 
     const offset = 88;
-    const top = element.getBoundingClientRect().top + window.pageYOffset - offset;
+
+    const top =
+      element.getBoundingClientRect().top +
+      window.scrollY -
+      offset;
 
     window.scrollTo({
       top,
@@ -39,181 +80,277 @@ export default function Hero() {
     });
   };
 
-  useEffect(() => {
-    const currentRole = roles[roleIndex];
-
-    const timeout = setTimeout(() => {
-      if (!isDeleting) {
-        if (displayedText.length < currentRole.length) {
-          setDisplayedText(currentRole.slice(0, displayedText.length + 1));
-        } else {
-          setTimeout(() => setIsDeleting(true), 1400);
-        }
-      } else {
-        if (displayedText.length > 0) {
-          setDisplayedText(currentRole.slice(0, displayedText.length - 1));
-        } else {
-          setIsDeleting(false);
-          setRoleIndex((prev) => (prev + 1) % roles.length);
-        }
-      }
-    }, isDeleting ? 35 : 60);
-
-    return () => clearTimeout(timeout);
-  }, [displayedText, isDeleting, roleIndex]);
-
   return (
-    <section className="relative flex min-h-screen items-center overflow-hidden bg-background pt-28 pb-14 sm:pt-32 lg:pt-24">
-      <GlowOrb className="left-[5%] top-[14%] h-40 w-40 sm:h-56 sm:w-56" />
-      <GlowOrb className="right-[8%] top-[10%] h-48 w-48 sm:h-72 sm:w-72" />
-      <GlowOrb className="bottom-[8%] right-[18%] h-36 w-36 sm:h-52 sm:w-52" />
+    <section
+      id="home"
+      className="relative isolate min-h-[100svh] overflow-hidden bg-[#C45A18] text-[#FBDBAF]"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_50%_38%,#df7125_0%,#b85017_50%,#49220f_100%)]"
+      />
 
-      <SectionGrid opacity="opacity-[0.02]" />
+      <motion.div
+        initial={{
+          opacity: 0,
+          scale: 1.05,
+        }}
+        animate={{
+          opacity: 1,
+          scale: 1,
+        }}
+        transition={{
+          duration: 1.15,
+          ease: 'easeOut',
+        }}
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] hidden h-[90svh] lg:flex lg:items-end lg:justify-center"
+      >
+        <Portrait className="h-full w-[min(70vw,1000px)]" />
+      </motion.div>
 
-      <div className="relative z-[5] mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-10 px-6 lg:grid-cols-2 lg:gap-12">
-        <motion.div
-          initial={{ opacity: 0, y: 30, scale: 0.94 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.7, delay: 0.2 }}
-          className="order-1 lg:order-2"
-        >
-          <div className="relative mx-auto w-full max-w-sm sm:max-w-md lg:max-w-115">
-            <div className="absolute inset-0 rounded-[2rem] bg-primary/20 blur-xl" />
-            <div className="absolute -inset-2 rounded-[2rem] opacity-100 dark:bg-[conic-gradient(from_0deg,rgba(255,140,66,0.38),transparent_35%,rgba(255,140,66,0.28),transparent_70%,rgba(255,140,66,0.38))] dark:blur-md" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-[2] bg-[radial-gradient(circle_at_50%_40%,transparent_20%,rgba(18,9,4,0.48)_100%)]"
+      />
 
-            <div className="relative aspect-[4/4.8] overflow-hidden rounded-[1.75rem] border border-primary/30 bg-card shadow-2xl">
-              <Image
-                src="/assets/images/jm-image.png"
-                alt="John Mhel Dalumpines"
-                fill
-                priority
-                className="object-cover object-top"
-              />
-            </div>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-[2]"
+        style={{
+          background: `linear-gradient(
+            to bottom,
+            transparent 48%,
+            rgba(11, 11, 11, 0.10) 60%,
+            rgba(11, 11, 11, 0.65) 82%,
+            #0B0B0B 100%
+          )`,
+        }}
+      />
 
-            <motion.div
-              animate={{ y: [-4, 6, -4] }}
-              transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut' }}
-              className="absolute -bottom-4 -right-3 z-6 rounded-2xl border border-primary/30 bg-card px-4 py-3 shadow-lg"
-            >
-              <p className="text-sm font-extrabold text-primary">Developer</p>
-              <p className="mt-1 text-xs text-muted-foreground">Davao City, Philippines</p>
-            </motion.div>
-          </div>
-        </motion.div>
-
-        <div className="order-2 text-center lg:order-1 lg:text-left">
-          <motion.p
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.18 }}
-            className="mb-2 text-sm font-medium text-muted-foreground sm:text-base"
-          >
-            Hi, I&apos;m
-          </motion.p>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 22 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.26 }}
-            className="mb-5 text-4xl font-extrabold leading-tight tracking-tight text-foreground sm:text-5xl md:text-6xl lg:text-[3.5rem] xl:text-[4rem]"
-          >
-            <span>John Mhel</span>
-            <br />
-            <span className="text-primary">Dalumpines</span>
-          </motion.h1>
-
+      <div className="relative z-[5] mx-auto flex min-h-[100svh] w-full max-w-[1720px] flex-col px-6 pb-10 pt-28 sm:px-10 sm:pt-32 lg:px-12 lg:pb-14 lg:pt-28">
+        <div className="relative z-10 w-full max-w-[535px]">
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.42 }}
-            className="mb-5 flex items-center justify-center gap-2 lg:justify-start"
+            initial={{
+              opacity: 0,
+              y: 16,
+            }}
+            animate={{
+              opacity: 1,
+              y: 0,
+            }}
+            transition={{
+              duration: 0.55,
+              delay: 0.1,
+            }}
+            className="mb-3 flex items-center"
           >
-            <Code2 className="h-4 w-4 text-primary" />
-            <span className="min-h-7 text-base font-bold text-primary sm:text-lg">
-              {displayedText}
-              <motion.span
-                animate={{ opacity: [1, 0, 1] }}
-                transition={{ duration: 0.8, repeat: Infinity }}
-              >
-                |
-              </motion.span>
+            <span className="text-sm tracking-[0.04em] text-[#FBDBAF]/75">
+              Hi, I&apos;m
             </span>
           </motion.div>
 
-          <motion.p
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.52 }}
-            className="mx-auto mb-8 max-w-[36rem] text-sm leading-7 text-muted-foreground sm:text-base sm:leading-8 lg:mx-0"
+          <motion.h1
+            initial={{
+              opacity: 0,
+              y: 28,
+            }}
+            animate={{
+              opacity: 1,
+              y: 0,
+            }}
+            transition={{
+              duration: 0.75,
+              delay: 0.2,
+            }}
+            className={`${orbitron.className} text-[clamp(1.85rem,5.5vw,3.75rem)] leading-[1.13] font-medium tracking-[0.015em] text-[#FBDBAF] uppercase drop-shadow-[0_3px_20px_rgba(0,0,0,0.3)] lg:text-[clamp(2.5rem,3.7vw,4rem)]`}
           >
-            Computer Science student and developer specializing in full-stack development, UI/UX design, and AI-driven solutions. I build modern, scalable web applications and thoughtful digital experiences that combine technology, design, and intelligent systems.
+            <span className="block">
+              John Mhel
+            </span>
+
+            <span className="block">
+              Dalumpines
+            </span>
+          </motion.h1>
+
+          <motion.p
+            initial={{
+              opacity: 0,
+              y: 18,
+            }}
+            animate={{
+              opacity: 1,
+              y: 0,
+            }}
+            transition={{
+              duration: 0.65,
+              delay: 0.42,
+            }}
+            className="mt-7 max-w-[420px] text-sm leading-[1.75] text-[#FBDBAF]/80 sm:text-[15px]"
+          >
+            Developer specializing in UI/UX Design,
+            Software Quality Assurance, Full-Stack
+            Development, and AI-driven solutions. I build
+            intuitive, scalable, and reliable digital
+            experiences that combine thoughtful design,
+            seamless functionality, and modern technology.
           </motion.p>
 
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.62 }}
-            className="mb-10 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start"
+            initial={{
+              opacity: 0,
+              y: 16,
+            }}
+            animate={{
+              opacity: 1,
+              y: 0,
+            }}
+            transition={{
+              duration: 0.6,
+              delay: 0.57,
+            }}
+            className="mt-7 flex flex-wrap items-center gap-3"
           >
-            <Button
+            <button
+              type="button"
               onClick={() => scrollToSection('contact')}
-              className="h-12 rounded-xl bg-primary px-6 text-primary-foreground hover:bg-primary/90"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-[#FBDBAF] bg-[#FBDBAF] px-6 text-sm font-semibold text-[#7C2D05] shadow-[0_5px_20px_rgba(0,0,0,0.22)] transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-[0_9px_25px_rgba(0,0,0,0.3)]"
             >
               Get in Touch
-              <ArrowRight className="ml-2 h-4 w-4" />
-            </Button>
+              <ArrowRight className="h-4 w-4" />
+            </button>
 
-            <Button
-              asChild
-              variant="outline"
-              className="h-12 rounded-xl border-primary/30 bg-transparent px-6 text-primary hover:bg-primary/10"
+            <a
+              href="/assets/files/john-mhel-dalumpines-resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-11 items-center justify-center rounded-full border border-[#FBDBAF]/55 bg-[#160c08]/45 px-6 text-sm font-medium text-[#FBDBAF] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-[#FBDBAF] hover:bg-[#FBDBAF]/15"
             >
-              <a href="/assets/files/john-mhel-dalumpines-resume.pdf" target="_blank" rel="noreferrer">
-                View Resume
-              </a>
-            </Button>
+              View Resume
+            </a>
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.78 }}
-            className="flex flex-wrap justify-center gap-3 lg:justify-start"
+            initial={{
+              opacity: 0,
+              y: 14,
+            }}
+            animate={{
+              opacity: 1,
+              y: 0,
+            }}
+            transition={{
+              duration: 0.6,
+              delay: 0.72,
+            }}
+            className="mt-6 flex flex-wrap items-center gap-2.5"
           >
-            {[
-              { icon: Code2, label: 'Dev' },
-              { icon: Layers, label: 'Design' },
-              { icon: Cpu, label: 'AI/ML' },
-            ].map(({ icon: Icon, label }) => (
+            {expertise.map(({ icon: Icon, label }) => (
               <motion.div
                 key={label}
-                whileHover={{ y: -4, scale: 1.04 }}
-                className="flex flex-col items-center gap-1 rounded-2xl border border-border bg-card px-4 py-3 shadow-sm"
+                whileHover={{ y: -3 }}
+                className="flex items-center gap-2 rounded-full border border-[#FBDBAF]/35 bg-[#100b08]/45 px-3.5 py-2 text-[10px] font-medium uppercase tracking-[0.07em] text-[#FBDBAF] backdrop-blur-md transition-colors hover:border-[#FBDBAF]/75 hover:bg-[#FBDBAF]/10 sm:text-[11px]"
               >
-                <Icon className="h-5 w-5 text-primary" />
-                <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                  {label}
-                </span>
+                <Icon className="h-3.5 w-3.5 text-[#F5832E]" />
+                {label}
               </motion.div>
             ))}
           </motion.div>
         </div>
+
+        <motion.div
+          initial={{
+            opacity: 0,
+            y: 25,
+          }}
+          animate={{
+            opacity: 1,
+            y: 0,
+          }}
+          transition={{
+            duration: 0.8,
+            delay: 0.5,
+          }}
+          className="relative z-[3] mx-auto mt-8 flex h-[320px] w-full max-w-[480px] items-end justify-center sm:h-[420px] lg:hidden"
+        >
+          <Portrait className="h-full w-full" />
+        </motion.div>
+
+        <motion.div
+          initial={{
+            opacity: 0,
+            y: 20,
+          }}
+          animate={{
+            opacity: 1,
+            y: 0,
+          }}
+          transition={{
+            duration: 0.7,
+            delay: 0.85,
+          }}
+          className="relative z-20 mt-6 w-full rounded-2xl border border-[#FBDBAF]/15 bg-[#100b09]/75 px-5 py-5 shadow-[0_16px_40px_rgba(0,0,0,0.3)] backdrop-blur-xl sm:max-w-[360px] lg:absolute lg:right-12 lg:bottom-12 lg:mt-0"
+        >
+          <h2
+            className={`${orbitron.className} mb-4 text-[11px] font-medium uppercase tracking-[0.1em] text-[#FBDBAF]`}
+          >
+            Operative Specs
+          </h2>
+
+          <div>
+            {specs.map((spec, index) => (
+              <div
+                key={spec.label}
+                className={`flex items-start justify-between gap-4 py-2.5 ${
+                  index > 0
+                    ? 'border-t border-[#FBDBAF]/12'
+                    : ''
+                }`}
+              >
+                <span className="shrink-0 text-[10px] uppercase tracking-[0.1em] text-[#FBDBAF]/50 sm:text-[11px]">
+                  {spec.label}
+                </span>
+
+                <span className="text-right text-xs leading-5 text-[#FBDBAF] sm:text-[13px]">
+                  {spec.value}
+                </span>
+              </div>
+            ))}
+          </div>
+        </motion.div>
       </div>
 
       <motion.button
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.2 }}
+        type="button"
+        initial={{
+          opacity: 0,
+        }}
+        animate={{
+          opacity: 1,
+        }}
+        transition={{
+          duration: 0.6,
+          delay: 1.1,
+        }}
         onClick={() => scrollToSection('projects')}
-        className="absolute bottom-6 left-1/2 z-[5] hidden -translate-x-1/2 flex-col items-center gap-1 sm:flex"
+        className="absolute bottom-6 left-1/2 z-20 hidden -translate-x-1/2 flex-col items-center gap-2 text-[#FBDBAF]/75 transition-colors hover:text-[#FBDBAF] lg:flex"
+        aria-label="Scroll to projects"
       >
-        <span className="text-xs font-medium text-muted-foreground">Scroll</span>
+        <span className="text-[10px] font-medium uppercase tracking-[0.18em]">
+          Explore Projects
+        </span>
+
         <motion.div
-          animate={{ y: [0, 7, 0] }}
-          transition={{ duration: 1.4, repeat: Infinity }}
+          animate={{
+            y: [0, 6, 0],
+          }}
+          transition={{
+            duration: 1.6,
+            repeat: Infinity,
+            ease: 'easeInOut',
+          }}
         >
-          <ChevronDown className="h-5 w-5 text-primary" />
+          <ChevronDown className="h-4 w-4" />
         </motion.div>
       </motion.button>
     </section>

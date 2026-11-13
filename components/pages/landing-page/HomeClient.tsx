@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useEffect, useState } from 'react';
@@ -14,15 +15,18 @@ export default function HomeClient() {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    const navigationEntry = performance.getEntriesByType('navigation')[0] as
-      | PerformanceNavigationTiming
-      | undefined;
+    const navigationEntry = performance.getEntriesByType(
+      'navigation'
+    )[0] as PerformanceNavigationTiming | undefined;
 
     const navType = navigationEntry?.type;
-    const alreadyShownOnThisTab = sessionStorage.getItem(HOME_ENTRY_KEY) === 'true';
+
+    const alreadyShownOnThisTab =
+      sessionStorage.getItem(HOME_ENTRY_KEY) === 'true';
 
     const shouldShowLoader =
-      navType === 'reload' || (navType === 'navigate' && !alreadyShownOnThisTab);
+      navType === 'reload' ||
+      (navType === 'navigate' && !alreadyShownOnThisTab);
 
     if (!shouldShowLoader) {
       return;
@@ -57,21 +61,26 @@ export default function HomeClient() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.45, ease: 'easeOut' }}
+            transition={{
+              duration: 0.45,
+              ease: 'easeOut',
+            }}
           >
-            <main>
-              <div id="home">
-                <Hero />
-              </div>
+            <main className="bg-[#0B0B0B]">
+              <Hero />
 
               <div id="projects">
                 <ProjectsPreview />
               </div>
 
-              <div id="contact">
+              <div
+                id="contact"
+                className="bg-[#080808]"
+              >
                 <Contact />
               </div>
             </main>
+
             <Footer />
           </motion.div>
         )}

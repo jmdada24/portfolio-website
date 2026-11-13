@@ -69,9 +69,8 @@ export default function Navbar() {
       'after:absolute after:left-0 after:right-0 after:bottom-0 after:h-0.5 after:rounded-full after:bg-primary after:transition-opacity after:duration-200',
       isActive
         ? 'text-primary after:opacity-100'
-        : 'text-muted-foreground hover:text-primary after:opacity-0',
+        : 'text-white hover:text-primary after:opacity-0',
     ].join(' ');
-
   return (
     <motion.nav
       initial={{ y: -70, opacity: 0 }}
@@ -219,7 +218,7 @@ export default function Navbar() {
                     onClick={() => setIsOpen(false)}
                     className={[
                       'flex w-full items-center border-b border-border/70 py-4 text-left text-sm font-medium transition-colors last:border-b-0',
-                      isActive ? 'text-primary' : 'text-muted-foreground hover:text-primary',
+                      isActive ? 'text-primary' : 'text-white hover:text-primary',
                     ].join(' ')}
                   >
                     {link.name}

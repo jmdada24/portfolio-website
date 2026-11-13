@@ -22,7 +22,7 @@ export default function AboutMe() {
               <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-transparent" />
               <div className="relative aspect-[4/5]">
                 <Image
-                  src="/assets/images/jm-image.png"
+                  src="/assets/images/jm-image-about.webp"
                   alt="John Mhel Dalumpines"
                   fill
                   priority
@@ -43,21 +43,24 @@ export default function AboutMe() {
             </h1>
 
             <div className="mt-6 max-w-3xl space-y-4 text-base leading-8 text-muted-foreground sm:text-lg">
+             
               <p>
-                A passionate Computer Science student from Davao City,
-                Philippines. I love turning complex problems into elegant,
-                intuitive digital experiences. When I&apos;m not coding,
-                you&apos;ll find me contributing to student tech communities and
-                exploring the intersection of design and artificial intelligence.
+                A passionate developer from Davao City, Philippines, with a
+                strong interest in UI/UX Design, Software Quality Assurance,
+                and Full-Stack Development. I enjoy transforming complex
+                ideas into intuitive, visually appealing, and reliable
+                digital experiences while exploring emerging technologies
+                and AI-driven solutions.
               </p>
 
               <p>
-                I enjoy working across both development and design, allowing me
-                to create solutions that are not only functional, but also
-                polished, user-focused, and meaningful. My goal is to continue
-                growing as a developer while building projects that reflect both
-                technical depth and strong visual presentation.
+                I combine design thinking, development, and quality assurance
+                to build applications that are functional, user-centered,
+                and thoughtfully crafted. My goal is to continuously refine
+                my skills and create meaningful digital solutions that
+                balance usability, performance, and innovation.
               </p>
+
             </div>
 
             <div className="mt-8 flex flex-wrap gap-5 text-sm text-muted-foreground">

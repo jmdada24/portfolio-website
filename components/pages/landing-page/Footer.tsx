@@ -1,116 +1,194 @@
+
 'use client';
 
-import { Github, Linkedin, Mail, Facebook } from 'lucide-react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { Orbitron } from 'next/font/google';
+import {
+  Github,
+  Linkedin,
+  Mail,
+  Facebook,
+  ArrowUpRight,
+} from 'lucide-react';
+
+const orbitron = Orbitron({
+  subsets: ['latin'],
+  weight: '500',
+  display: 'swap',
+  fallback: ['Arial Narrow', 'sans-serif'],
+});
+
+const socialLinks = [
+  {
+    name: 'GitHub',
+    href: 'https://github.com/jmdada24',
+    icon: Github,
+  },
+  {
+    name: 'LinkedIn',
+    href: 'https://www.linkedin.com/in/john-mhel-dalumpines-3853412a5/',
+    icon: Linkedin,
+  },
+  {
+    name: 'Email',
+    href: 'mailto:jmdalumpines24@gmail.com',
+    icon: Mail,
+  },
+  {
+    name: 'Facebook',
+    href: 'https://www.facebook.com/jm.jayem.75',
+    icon: Facebook,
+  },
+];
+
+const quickLinks = [
+  {
+    name: 'Home',
+    href: '/#home',
+    section: 'home',
+  },
+  {
+    name: 'About',
+    href: '/about',
+    section: null,
+  },
+  {
+    name: 'Projects',
+    href: '/#projects',
+    section: 'projects',
+  },
+  {
+    name: 'Contact',
+    href: '/#contact',
+    section: 'contact',
+  },
+];
 
 export default function Footer() {
-  const socialLinks = [
-    {
-      name: 'GitHub',
-      href: 'https://github.com/jmdada24',
-      icon: Github,
-    },
-    {
-      name: 'LinkedIn',
-      href: 'https://www.linkedin.com/in/john-mhel-dalumpines-3853412a5/',
-      icon: Linkedin,
-    },
-    {
-      name: 'Email',
-      href: 'mailto:jmdalumpines24@gmail.com',
-      icon: Mail,
-    },
-    {
-      name: 'Facebook',
-      href: 'https://www.facebook.com/jm.jayem.75',
-      icon: Facebook,
-    },
-  ];
+  const pathname = usePathname();
 
-  const quickLinks = [
-    { name: 'Home', path: '#home' },
-    { name: 'About', path: '#about' },
-    { name: 'Projects', path: '#projects' },
-    { name: 'Contact', path: '#contact' },
-  ];
+  const handleLinkClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    section: string | null
+  ) => {
+    if (!section || pathname !== '/') return;
 
-  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
+    const element = document.getElementById(section);
+
+    if (!element) return;
+
     e.preventDefault();
-    
-    const targetId = path.replace('#', '');
-    const element = document.getElementById(targetId);
-    
-    if (element) {
-      const offset = 80;
-      const elementPosition = element.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - offset;
 
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth'
-      });
-    }
+    const offset = 80;
+
+    const top =
+      element.getBoundingClientRect().top +
+      window.scrollY -
+      offset;
+
+    window.scrollTo({
+      top,
+      behavior: 'smooth',
+    });
   };
 
   return (
-    <footer className="bg-black text-white py-10 md:py-14 lg:py-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10 lg:gap-12 mb-8 md:mb-10">
+    <footer className="relative overflow-hidden border-t border-[#FBDBAF]/10 bg-[#080605] text-[#FBDBAF]">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-48 bg-[radial-gradient(ellipse_at_50%_0%,rgba(224,112,32,0.06),transparent_70%)]"
+      />
 
-          {/* Brand Section */}
-          <div className="text-left">
-            <h3 className="text-2xl md:text-3xl lg:text-4xl mb-3 md:mb-4">JMD</h3>
-            <p className="text-gray-400 text-sm md:text-base leading-relaxed">
-              Computer Science student &amp; Full-stack Developer creating innovative solutions.
+      <div className="relative z-10 mx-auto max-w-6xl px-6 pb-8 pt-16 sm:pt-20">
+        <div className="mb-14 grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr] lg:gap-16">
+
+          <div className="flex flex-col items-start">
+            <Link
+              href="/"
+              className={`${orbitron.className} inline-block text-3xl font-medium tracking-[0.06em] text-[#FBDBAF] transition-colors duration-300 hover:text-[#F5832E] sm:text-4xl`}
+              aria-label="JMD - Back to Home"
+            >
+              JMD
+            </Link>
+
+            <div className="mt-4 h-[2px] w-10 rounded-full bg-[#F5832E]" />
+
+            <p className="mt-5 max-w-[350px] text-sm leading-[1.85] text-[#FBDBAF]/60 sm:text-[15px]">
+              Full-Stack Developer creating innovative
+              and user-focused digital solutions.
             </p>
-          </div>
-          
 
-          {/* Quick Links */}
-          <div className="text-left">
-            <h4 className="text-xs md:text-sm uppercase tracking-wider mb-3 md:mb-4 text-gray-400">
+            <span className="mt-6 font-mono text-[10px] uppercase tracking-[0.16em] text-[#FBDBAF]/35">
+              Davao City, Philippines
+            </span>
+          </div>
+
+          <div>
+            <h4 className="mb-6 font-mono text-xs font-medium uppercase tracking-[0.18em] text-[#F5832E]">
               Quick Links
             </h4>
-            <ul className="space-y-2 md:space-y-3">
-              {quickLinks.map((link) => (
-                <li key={link.path}>
-                  <a
-                    href={link.path}
-                    onClick={(e) => handleLinkClick(e, link.path)}
-                    className="text-gray-300 hover:text-white transition-colors text-sm md:text-base cursor-pointer"
-                  >
-                    {link.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
+
+            <nav aria-label="Footer navigation">
+              <ul className="space-y-4">
+                {quickLinks.map((link) => (
+                  <li key={link.name}>
+                    <Link
+                      href={link.href}
+                      onClick={(e) =>
+                        handleLinkClick(e, link.section)
+                      }
+                      className="group inline-flex items-center gap-2 text-sm font-medium text-[#FBDBAF]/65 transition-colors duration-300 hover:text-[#FBDBAF]"
+                    >
+                      <span>{link.name}</span>
+
+                      <ArrowUpRight className="h-3.5 w-3.5 text-[#F5832E] opacity-0 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           </div>
 
-          {/* Social Links */}
-          <div className="text-left sm:col-span-2 lg:col-span-1">
-            <h4 className="text-xs md:text-sm uppercase tracking-wider mb-3 md:mb-4 text-gray-400">
+          <div>
+            <h4 className="mb-6 font-mono text-xs font-medium uppercase tracking-[0.18em] text-[#F5832E]">
               Connect
             </h4>
-            <div className="flex gap-3 md:gap-4 justify-start">
+
+            <div className="flex flex-wrap items-center gap-3">
               {socialLinks.map((social) => {
                 const Icon = social.icon;
+
                 return (
                   <a
                     key={social.name}
                     href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-10 h-10 md:w-12 md:h-12 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition-colors"
+                    target={
+                      social.href.startsWith('http')
+                        ? '_blank'
+                        : undefined
+                    }
+                    rel={
+                      social.href.startsWith('http')
+                        ? 'noopener noreferrer'
+                        : undefined
+                    }
+                    className="group flex h-11 w-11 items-center justify-center rounded-full border border-[#FBDBAF]/15 bg-[#FBDBAF]/5 text-[#FBDBAF]/75 transition-all duration-300 hover:-translate-y-1 hover:border-[#F5832E]/60 hover:bg-[#E07020]/15 hover:text-[#F5832E]"
                     aria-label={social.name}
                   >
-                    <Icon className="w-4 h-4 md:w-5 md:h-5" />
+                    <Icon
+                      className="h-[18px] w-[18px]"
+                      strokeWidth={1.8}
+                    />
                   </a>
                 );
               })}
             </div>
-            <div className="mt-5 md:mt-6">
+
+            <div className="mt-6">
               <a
                 href="mailto:jmdalumpines24@gmail.com"
-                className="text-gray-300 hover:text-white transition-colors text-xs md:text-sm break-all"
+                className="break-all text-[13px] text-[#FBDBAF]/60 transition-colors duration-300 hover:text-[#F5832E]"
               >
                 jmdalumpines24@gmail.com
               </a>
@@ -118,12 +196,16 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="pt-6 md:pt-8 border-t border-white/10">
-          <div className="flex flex-col sm:flex-row justify-between items-center gap-3 md:gap-4">
-            <p className="text-gray-400 text-xs md:text-sm text-left">
-              &copy; {new Date().getFullYear()} John Mhel Dalumpines. All rights reserved.
+        <div className="border-t border-[#FBDBAF]/10 pt-7">
+          <div className="flex flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left">
+            <p className="text-xs leading-6 text-[#FBDBAF]/40 sm:text-[13px]">
+              &copy; {new Date().getFullYear()} John Mhel
+              Dalumpines. All rights reserved.
             </p>
+
+            <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#FBDBAF]/35">
+              Designed &amp; Developed by JMD
+            </span>
           </div>
         </div>
       </div>
