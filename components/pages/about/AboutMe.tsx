@@ -32,14 +32,16 @@ export default function AboutMe() {
             className="mx-auto w-full max-w-[340px] lg:mx-8"
           >
             <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[24px] border border-[#F6A56A]/20">
-              <Image
-                src="/assets/images/jm-image-about.webp"
-                alt="John Mhel Dalumpines"
-                fill
-                priority
-                sizes="(min-width: 1024px) 340px, (min-width: 640px) 340px, 85vw"
-                className="object-cover object-center"
-              />
+             
+            <Image
+              src="/assets/images/jm-image-about.webp"
+              alt="John Mhel Dalumpines"
+              fill
+              priority
+              unoptimized
+              sizes="(min-width: 400px) 340px, calc(100vw - 48px)"
+              className="object-cover object-center"
+            />
             </div>
           </motion.div>
 
