@@ -4,6 +4,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Orbitron } from 'next/font/google';
+import type { MouseEvent } from 'react';
 import {
   Github,
   Linkedin,
@@ -69,7 +70,7 @@ export default function Footer() {
   const pathname = usePathname();
 
   const handleLinkClick = (
-    e: React.MouseEvent<HTMLAnchorElement>,
+    e: MouseEvent<HTMLAnchorElement>,
     section: string | null
   ) => {
     if (!section || pathname !== '/') return;
@@ -94,15 +95,14 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative overflow-hidden border-t border-[#FBDBAF]/10 bg-[#080605] text-[#FBDBAF]">
+    <footer className="relative -mt-px overflow-hidden bg-gradient-to-b from-[#080605] via-[#100E0E] to-[#15110F] text-[#FBDBAF]">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-48 bg-[radial-gradient(ellipse_at_50%_0%,rgba(224,112,32,0.06),transparent_70%)]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-56 bg-[radial-gradient(ellipse_at_50%_0%,rgba(224,112,32,0.045),transparent_70%)]"
       />
 
-      <div className="relative z-10 mx-auto max-w-6xl px-6 pb-8 pt-16 sm:pt-20">
+      <div className="relative z-10 mx-auto w-full max-w-[1720px] px-6 pb-8 pt-16 sm:px-10 sm:pt-20 lg:px-12">
         <div className="mb-14 grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr] lg:gap-16">
-
           <div className="flex flex-col items-start">
             <Link
               href="/"
@@ -112,14 +112,12 @@ export default function Footer() {
               JMD
             </Link>
 
-            <div className="mt-4 h-[2px] w-10 rounded-full bg-[#F5832E]" />
-
-            <p className="mt-5 max-w-[350px] text-sm leading-[1.85] text-[#FBDBAF]/60 sm:text-[15px]">
+            <p className="mt-5 max-w-[350px] text-sm leading-[1.85] text-[#FBDBAF]/70 sm:text-[15px]">
               Full-Stack Developer creating innovative
               and user-focused digital solutions.
             </p>
 
-            <span className="mt-6 font-mono text-[10px] uppercase tracking-[0.16em] text-[#FBDBAF]/35">
+            <span className="mt-6 font-mono text-[10px] uppercase tracking-[0.16em] text-[#FBDBAF]/55">
               Davao City, Philippines
             </span>
           </div>
@@ -138,7 +136,7 @@ export default function Footer() {
                       onClick={(e) =>
                         handleLinkClick(e, link.section)
                       }
-                      className="group inline-flex items-center gap-2 text-sm font-medium text-[#FBDBAF]/65 transition-colors duration-300 hover:text-[#FBDBAF]"
+                      className="group inline-flex items-center gap-2 text-sm font-medium text-[#FBDBAF]/75 transition-colors duration-300 hover:text-[#FBDBAF]"
                     >
                       <span>{link.name}</span>
 
@@ -173,7 +171,7 @@ export default function Footer() {
                         ? 'noopener noreferrer'
                         : undefined
                     }
-                    className="group flex h-11 w-11 items-center justify-center rounded-full border border-[#FBDBAF]/15 bg-[#FBDBAF]/5 text-[#FBDBAF]/75 transition-all duration-300 hover:-translate-y-1 hover:border-[#F5832E]/60 hover:bg-[#E07020]/15 hover:text-[#F5832E]"
+                    className="group flex h-11 w-11 items-center justify-center rounded-full border border-[#FBDBAF]/15 bg-[#FBDBAF]/5 text-[#FBDBAF]/80 transition-all duration-300 hover:-translate-y-1 hover:border-[#F5832E]/60 hover:bg-[#E07020]/15 hover:text-[#F5832E]"
                     aria-label={social.name}
                   >
                     <Icon
@@ -188,7 +186,7 @@ export default function Footer() {
             <div className="mt-6">
               <a
                 href="mailto:jmdalumpines24@gmail.com"
-                className="break-all text-[13px] text-[#FBDBAF]/60 transition-colors duration-300 hover:text-[#F5832E]"
+                className="break-all text-[13px] text-[#FBDBAF]/70 transition-colors duration-300 hover:text-[#F5832E]"
               >
                 jmdalumpines24@gmail.com
               </a>
@@ -198,11 +196,10 @@ export default function Footer() {
 
         <div className="border-t border-[#FBDBAF]/10 pt-7">
           <div className="flex flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left">
-            <p className="text-xs leading-6 text-[#FBDBAF]/40 sm:text-[13px]">
+            <p className="text-xs leading-6 text-[#FBDBAF]/55 sm:text-[13px]">
               &copy; {new Date().getFullYear()} John Mhel
               Dalumpines. All rights reserved.
             </p>
-
           </div>
         </div>
       </div>
