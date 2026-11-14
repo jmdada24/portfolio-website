@@ -11,7 +11,7 @@ export const organizations: OrganizationItem[] = [
     role: "Mentor",
     period: "2025 — Present",
     description:
-      "Mentor Computer Science students by teaching programming concepts, guiding mentees through technical challenges, consulting on academic and project-related work, and providing advice that supports both their learning progress and confidence in software development.",
+      "Mentor Computer Science students in programming and project work, guiding them through technical challenges while strengthening their practical skills and confidence.",
   },
   {
     name: "University of Mindanao Enigma",
