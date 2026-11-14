@@ -1,10 +1,11 @@
-"use client";
 
-import Image from "next/image";
-import { useEffect } from "react";
-import { createPortal } from "react-dom";
-import { AnimatePresence, motion } from "framer-motion";
-import { X } from "lucide-react";
+'use client';
+
+import Image from 'next/image';
+import { useEffect } from 'react';
+import { createPortal } from 'react-dom';
+import { AnimatePresence, motion } from 'framer-motion';
+import { X } from 'lucide-react';
 
 type Props = {
   image: string;
@@ -21,76 +22,94 @@ export default function ProjectImageModal({
   open,
   onClose,
 }: Props) {
-  const canUsePortal = typeof document !== "undefined";
-
   useEffect(() => {
     if (!open) return;
 
+    const previousOverflow = document.body.style.overflow;
+
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
+      if (event.key === 'Escape') {
         onClose();
       }
     };
 
-    document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", handleKeyDown);
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
 
     return () => {
-      document.body.style.overflow = "";
-      window.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [onClose, open]);
+  }, [open, onClose]);
 
-  if (!open || !canUsePortal) {
+  if (typeof document === 'undefined') {
     return null;
   }
 
   return createPortal(
     <AnimatePresence>
+      {open && (
         <motion.div
-          className="fixed inset-0 z-[200] flex items-center justify-center bg-background/90 px-4 py-8 backdrop-blur-xl"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${title} image preview`}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          role="dialog"
-          aria-modal="true"
-          aria-label={`${title} preview`}
+          transition={{ duration: 0.2 }}
           onClick={onClose}
+          className="fixed inset-0 z-[200] flex items-center justify-center bg-[#080605]/95 px-3 py-6 backdrop-blur-md sm:px-6"
         >
           <motion.div
-            className="relative w-full max-w-6xl overflow-hidden rounded-3xl border border-border bg-card shadow-2xl"
-            initial={{ opacity: 0, y: 18, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 18, scale: 0.98 }}
-            transition={{ duration: 0.22 }}
+            initial={{
+              opacity: 0,
+              y: 18,
+              scale: 0.98,
+            }}
+            animate={{
+              opacity: 1,
+              y: 0,
+              scale: 1,
+            }}
+            exit={{
+              opacity: 0,
+              y: 18,
+              scale: 0.98,
+            }}
+            transition={{
+              duration: 0.25,
+              ease: 'easeOut',
+            }}
             onClick={(event) => event.stopPropagation()}
+            className="relative w-full max-w-6xl overflow-hidden rounded-[20px] border border-[#FBDBAF]/15 bg-[#171311] shadow-[0_25px_80px_rgba(0,0,0,0.45)]"
           >
-            <div className="flex items-center justify-between gap-4 border-b border-border px-4 py-3 sm:px-5">
-              <p className="truncate text-sm font-semibold text-foreground">
+            <div className="flex items-center justify-between gap-4 border-b border-[#FBDBAF]/10 px-4 py-3 sm:px-6 sm:py-4">
+              <p className="min-w-0 truncate text-sm font-semibold text-[#FBDBAF] sm:text-base">
                 {title}
               </p>
+
               <button
                 type="button"
                 onClick={onClose}
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-border bg-background text-muted-foreground transition hover:text-primary"
                 aria-label="Close image preview"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#FBDBAF]/15 bg-[#100D0B] text-[#FBDBAF]/70 transition-colors duration-300 hover:border-[#F5832E]/50 hover:text-[#F5832E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5832E]"
               >
-                <X className="h-4 w-4" />
+                <X className="h-5 w-5" />
               </button>
             </div>
 
-            <div className="relative h-[70vh] min-h-[280px] bg-background">
+            <div className="relative h-[65dvh] min-h-[240px] bg-[#080808] sm:h-[75dvh]">
               <Image
                 src={image}
                 alt={alt}
                 fill
                 sizes="(max-width: 768px) 100vw, 1100px"
                 className="object-contain"
-                priority
               />
             </div>
           </motion.div>
         </motion.div>
+      )}
     </AnimatePresence>,
     document.body
   );
