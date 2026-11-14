@@ -6,7 +6,6 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { Orbitron } from 'next/font/google';
 import { ArrowRight, ImageIcon } from 'lucide-react';
-import SectionGrid from '@/components/ui/SectionGrid';
 import { projects } from '@/lib/projects';
 
 const orbitron = Orbitron({
@@ -28,20 +27,9 @@ export default function ProjectsPreview() {
     <section
       id="featured-projects"
       aria-labelledby="featured-projects-heading"
-      className="relative -mt-px overflow-hidden bg-gradient-to-b from-[#0B0B0B] via-[#0A0908] to-[#080808] px-6 pb-24 pt-24 text-[#FBDBAF] sm:pt-28 lg:pb-28 lg:pt-32"
+      className="relative bg-transparent pb-24 pt-24 text-[#FBDBAF] sm:pt-28 lg:pb-28 lg:pt-32"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_12%_12%,rgba(224,112,32,0.10),transparent_33%),radial-gradient(circle_at_88%_78%,rgba(224,112,32,0.07),transparent_35%)]"
-        style={{
-          maskImage:
-            'linear-gradient(to bottom, transparent, black 18%, black 85%, transparent)',
-        }}
-      />
-
-      <SectionGrid opacity="opacity-[0.02]" />
-
-      <div className="relative z-10 mx-auto max-w-6xl">
+      <div className="relative z-10 mx-auto w-full max-w-[1720px] px-6 sm:px-10 lg:px-12">
         <motion.div
           initial={{ opacity: 0, y: 22 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -100,7 +88,7 @@ export default function ProjectsPreview() {
                         `${project.name} preview`
                       }
                       fill
-                      sizes="(min-width: 1280px) 368px, (min-width: 768px) 46vw, 92vw"
+                      sizes="(min-width: 1720px) 525px, (min-width: 1280px) 31vw, (min-width: 768px) 44vw, 90vw"
                       loading="lazy"
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
@@ -188,7 +176,7 @@ export default function ProjectsPreview() {
               width: BUTTON_WIDTH,
               height: BUTTON_HEIGHT,
             }}
-            className="inline-flex max-w-60 items-center justify-center gap-3 rounded-full border border-[#FBDBAF] bg-[#FBDBAF] px-6 text-lg font-semibold text-[#7C2D05] shadow-[0_5px_18px_rgba(0,0,0,0.25)] transition-all duration-300 hover:-translate-y-1 hover:bg-white"
+            className="inline-flex max-w-full items-center justify-center gap-3 rounded-full border border-[#FBDBAF] bg-[#FBDBAF] px-6 text-lg font-semibold text-[#7C2D05] shadow-[0_5px_18px_rgba(0,0,0,0.25)] transition-all duration-300 hover:-translate-y-1 hover:bg-white"
           >
             View All Projects
             <ArrowRight className="h-5 w-5 shrink-0" />

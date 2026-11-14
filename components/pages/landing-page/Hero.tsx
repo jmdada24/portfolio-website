@@ -113,19 +113,22 @@ export default function Hero() {
         className="pointer-events-none absolute inset-0 z-[2] bg-[radial-gradient(circle_at_50%_40%,transparent_20%,rgba(18,9,4,0.48)_100%)]"
       />
 
+      
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-[2]"
         style={{
           background: `linear-gradient(
             to bottom,
-            transparent 48%,
-            rgba(11, 11, 11, 0.10) 60%,
-            rgba(11, 11, 11, 0.65) 82%,
+            transparent 38%,
+            rgba(11, 11, 11, 0.08) 50%,
+            rgba(11, 11, 11, 0.32) 65%,
+            rgba(11, 11, 11, 0.82) 85%,
             #0B0B0B 100%
           )`,
         }}
       />
+
 
       <div className="relative z-[5] mx-auto flex min-h-[100svh] w-full max-w-[1720px] flex-col px-6 pb-10 pt-28 sm:px-10 sm:pt-32 lg:px-12 lg:pb-14 lg:pt-28">
         <div className="relative z-10 w-full max-w-[535px]">

@@ -8,6 +8,7 @@ import ProjectsPreview from '@/components/pages/landing-page/ProjectsPreview';
 import Contact from '@/components/pages/landing-page/Contact';
 import Footer from '@/components/Footer';
 import PageLoader from '@/components/pages/landing-page/PageLoader';
+import SpaceStars from '@/components/ui/SpaceStars';
 
 const HOME_ENTRY_KEY = 'home-entry-loader-shown';
 
@@ -69,15 +70,59 @@ export default function HomeClient() {
             <main className="bg-[#0B0B0B]">
               <Hero />
 
-              <div id="projects">
-                <ProjectsPreview />
-              </div>
-
               <div
-                id="contact"
-                className="bg-[#080808]"
+                className="relative isolate -mt-px overflow-hidden"
+                style={{
+                  background: `linear-gradient(
+                    to bottom,
+                    #0B0B0B 0%,
+                    #0C0D10 28%,
+                    #101013 55%,
+                    #0C0B0D 79%,
+                    #080605 100%
+                  )`,
+                }}
               >
-                <Contact />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 z-0"
+                  style={{
+                    background: `radial-gradient(
+                      ellipse at 12% 52%,
+                      rgba(185, 75, 25, 0.035),
+                      transparent 45%
+                    ),
+                    radial-gradient(
+                      ellipse at 88% 76%,
+                      rgba(245, 131, 46, 0.025),
+                      transparent 42%
+                    )`,
+                  }}
+                />
+
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 z-0"
+                  style={{
+                    maskImage: `linear-gradient(
+                      to bottom,
+                      transparent 0%,
+                      black 13%,
+                      black 88%,
+                      transparent 100%
+                    )`,
+                  }}
+                >
+                  <SpaceStars />
+                </div>
+
+                <div id="projects" className="relative z-10">
+                  <ProjectsPreview />
+                </div>
+
+                <div id="contact" className="relative z-10">
+                  <Contact />
+                </div>
               </div>
             </main>
 

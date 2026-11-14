@@ -4,7 +4,7 @@
 import emailjs from '@emailjs/browser';
 import { motion } from 'framer-motion';
 import { Orbitron } from 'next/font/google';
-import { useState } from 'react';
+import { useState, type FormEvent } from 'react';
 import {
   Github,
   Linkedin,
@@ -17,7 +17,6 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
-import SectionGrid from '@/components/ui/SectionGrid';
 
 const orbitron = Orbitron({
   subsets: ['latin'],
@@ -72,7 +71,9 @@ export default function Contact() {
 
   const [statusMessage, setStatusMessage] = useState('');
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (
+    e: FormEvent<HTMLFormElement>
+  ) => {
     e.preventDefault();
 
     if (status === 'sending') return;
@@ -116,7 +117,6 @@ export default function Contact() {
       );
 
       setStatus('success');
-
       setStatusMessage(
         'Message sent successfully. Thank you for reaching out.'
       );
@@ -133,7 +133,6 @@ export default function Contact() {
       }, 4000);
     } catch {
       setStatus('error');
-
       setStatusMessage(
         'Something went wrong while sending. Please try again or use the email link.'
       );
@@ -143,20 +142,9 @@ export default function Contact() {
   return (
     <section
       aria-labelledby="contact-heading"
-      className="relative -mt-px overflow-hidden bg-gradient-to-b from-[#080808] via-[#0A0908] to-[#080605] px-6 pb-24 pt-20 text-[#FBDBAF] sm:pt-24 lg:pb-28"
+      className="relative bg-transparent pb-24 pt-20 text-[#FBDBAF] sm:pt-24 lg:pb-28"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_10%_35%,rgba(224,112,32,0.08),transparent_35%),radial-gradient(circle_at_90%_75%,rgba(224,112,32,0.06),transparent_35%)]"
-        style={{
-          maskImage:
-            'linear-gradient(to bottom, transparent, black 15%, black 85%, transparent)',
-        }}
-      />
-
-      <SectionGrid opacity="opacity-[0.016]" />
-
-      <div className="relative z-10 mx-auto max-w-6xl">
+      <div className="relative z-10 mx-auto w-full max-w-[1720px] px-6 sm:px-10 lg:px-12">
         <motion.div
           initial={{ opacity: 0, y: 22 }}
           whileInView={{ opacity: 1, y: 0 }}
