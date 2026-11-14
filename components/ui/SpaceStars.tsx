@@ -8,6 +8,10 @@ type Star = {
   sparkle: boolean;
 };
 
+type Props = {
+  count?: number;
+};
+
 const STAR_COUNT = 520;
 
 function createStars(): Star[] {
@@ -45,7 +49,14 @@ function createStars(): Star[] {
 
 const stars = createStars();
 
-export default function SpaceStars() {
+export default function SpaceStars({
+  count = STAR_COUNT,
+}: Props) {
+  const visibleStars = stars.slice(
+    0,
+    Math.max(0, Math.min(count, STAR_COUNT))
+  );
+
   return (
     <div
       aria-hidden="true"
@@ -57,7 +68,7 @@ export default function SpaceStars() {
         preserveAspectRatio="xMidYMid slice"
         focusable="false"
       >
-        {stars.map((star, index) => (
+        {visibleStars.map((star, index) => (
           <g key={index}>
             {star.sparkle && (
               <path
