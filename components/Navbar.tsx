@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, Moon, Sun, X } from 'lucide-react';
+import Image from 'next/image';
 
 const navLinks = [
   { name: 'Home', type: 'section', section: 'home', href: '/' },
@@ -89,7 +90,8 @@ export default function Navbar() {
           className="text-primary text-xl font-extrabold tracking-tight transition-transform hover:scale-[1.04] sm:text-2xl"
           aria-label="Go to home"
         >
-          JMD
+          
+          <Image src="/assets/logo/jmd-logo.svg" alt="" width={70} height={70} unoptimized className="jmd-logo-dark" />
         </button>
 
         {/* Desktop Nav */}
