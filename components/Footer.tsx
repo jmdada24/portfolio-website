@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Orbitron } from 'next/font/google';
 import type { MouseEvent } from 'react';
+import Image from 'next/image';
+
 import {
   Github,
   Linkedin,
@@ -109,7 +111,7 @@ export default function Footer() {
               className={`${orbitron.className} inline-block text-3xl font-medium tracking-[0.06em] text-[#FBDBAF] transition-colors duration-300 hover:text-[#F5832E] sm:text-4xl`}
               aria-label="JMD - Back to Home"
             >
-              JMD
+              <Image src="/assets/logo/jmd-logo.svg" alt="" width={100} height={100} />
             </Link>
 
             <p className="mt-5 max-w-[350px] text-sm leading-[1.85] text-[#FBDBAF]/70 sm:text-[15px]">

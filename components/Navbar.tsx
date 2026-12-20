@@ -91,7 +91,7 @@ export default function Navbar() {
           aria-label="Go to home"
         >
           
-          <Image src="/assets/logo/jmd-logo.svg" alt="" width={70} height={70} unoptimized className="jmd-logo-dark" />
+          <Image src="/assets/logo/jmd-logo.svg" alt="" width={70} height={70} />
         </button>
 
         {/* Desktop Nav */}

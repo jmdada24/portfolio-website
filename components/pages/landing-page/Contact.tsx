@@ -167,7 +167,7 @@ export default function Contact() {
           </h2>
 
           <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-[#FBDBAF]/65 sm:text-base">
-            I&apos;m open to freelance work, internships,
+            I&apos;m open to freelance work,
             collaborations, and full-time opportunities.
             Let&apos;s build something meaningful together.
           </p>
